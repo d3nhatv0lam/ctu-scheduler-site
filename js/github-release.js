@@ -80,6 +80,26 @@ export const ASSET_MATCHERS = {
   linux: (n) => n.endsWith(".appimage"),
 };
 
+/**
+ * Suy luận hệ điều hành desktop từ tên file phát hành (trả về null nếu không khớp hoặc là file nội bộ)
+ */
+export function inferOsFromAsset(filename) {
+  if (!filename || typeof filename !== "string") return null;
+  const trimmed = filename.trim();
+  if (!trimmed || isIgnoredAsset(trimmed)) return null;
+  const n = trimmed.toLowerCase();
+  if (ASSET_MATCHERS.winSetup(n) || ASSET_MATCHERS.winPortable(n)) {
+    return "windows";
+  }
+  if (ASSET_MATCHERS.macSetup(n) || ASSET_MATCHERS.macPortable(n)) {
+    return "macos";
+  }
+  if (ASSET_MATCHERS.linux(n) || n.endsWith(".deb")) {
+    return "linux";
+  }
+  return null;
+}
+
 function isArmAsset(filename) {
   const n = filename.toLowerCase();
   return n.includes("arm64") || n.includes("aarch64");

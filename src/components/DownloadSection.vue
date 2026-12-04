@@ -296,10 +296,20 @@
                             recommendedSetupAsset?.browser_download_url ||
                             'https://github.com/d3nhatv0lam/CTU-Scheduler/releases/latest'
                           "
-                          target="_blank"
+                          :target="
+                            recommendedSetupAsset?.browser_download_url
+                              ? undefined
+                              : '_blank'
+                          "
+                          :rel="
+                            recommendedSetupAsset?.browser_download_url
+                              ? undefined
+                              : 'noopener noreferrer'
+                          "
                           :whileHover="{ scale: 1.02 }"
                           :whilePress="{ scale: 0.96 }"
                           class="btn-clickup-primary w-full text-center justify-center !py-2.5 !text-xs whitespace-nowrap"
+                          @click="openDownloadFocus(recommendedSetupAsset, 'windows')"
                         >
                           <i
                             class="fa-brands fa-windows mr-1.5 shrink-0"
@@ -352,10 +362,20 @@
                             portableAsset?.browser_download_url ||
                             'https://github.com/d3nhatv0lam/CTU-Scheduler/releases/latest'
                           "
-                          target="_blank"
+                          :target="
+                            portableAsset?.browser_download_url
+                              ? undefined
+                              : '_blank'
+                          "
+                          :rel="
+                            portableAsset?.browser_download_url
+                              ? undefined
+                              : 'noopener noreferrer'
+                          "
                           :whileHover="{ scale: 1.02 }"
                           :whilePress="{ scale: 0.96 }"
                           class="btn-clickup-ghost w-full text-center justify-center !py-2.5 !text-xs hover:border-[#18181b] hover:text-[#18181b] whitespace-nowrap"
+                          @click="openDownloadFocus(portableAsset, 'windows')"
                         >
                           <i
                             class="fa-solid fa-file-zipper mr-1.5 shrink-0"
@@ -369,67 +389,9 @@
 
                   <!-- Zone B: Notes theo phiên bản OS (Windows SmartScreen) -->
                   <div
-                    class="p-6 sm:p-7 lg:p-8 bg-[#fcfcfd] space-y-3 flex flex-col justify-between"
+                    class="p-6 sm:p-7 lg:p-8 bg-[#fcfcfd] flex flex-col justify-between"
                   >
-                    <div>
-                      <h4 class="text-xs sm:text-sm font-bold text-[#18181b]">
-                        Lưu ý cài đặt &amp; Vượt cảnh báo Windows Defender
-                        SmartScreen
-                      </h4>
-                      <p
-                        class="text-xs text-[#52525b] leading-relaxed text-pretty mt-1"
-                      >
-                        Ứng dụng phi lợi nhuận cho sinh viên, chưa mua chứng chỉ
-                        số Microsoft EV ($400+/năm) nên SmartScreen sẽ hiện cảnh
-                        báo phòng ngừa. Toàn bộ mã nguồn được công khai minh bạch
-                        trên GitHub để mọi người cùng kiểm chứng.
-                      </p>
-                    </div>
-
-                    <div
-                      class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-1 flex-1 items-stretch"
-                    >
-                      <div
-                        class="p-3.5 rounded-lg bg-white border border-[#e4e4e7] space-y-1 flex-1 flex flex-col justify-start"
-                      >
-                        <div
-                          class="font-semibold text-[#18181b] flex items-center gap-1.5"
-                        >
-                          <span
-                            class="w-4 h-4 rounded-full bg-[#e4e4e7] text-[#18181b] flex items-center justify-center text-[11px] font-bold shrink-0"
-                            >1</span
-                          >
-                          <span>Màn hình SmartScreen</span>
-                        </div>
-                        <p
-                          class="text-[#71717a] text-[11px] leading-relaxed pl-5.5 text-pretty"
-                        >
-                          Nếu thấy thông báo
-                          <em>"Windows protected your PC"</em>, hãy bấm dòng
-                          gạch chân <strong>"More info"</strong> (Thông tin
-                          khác).
-                        </p>
-                      </div>
-                      <div
-                        class="p-3.5 rounded-lg bg-white border border-[#e4e4e7] space-y-1 flex-1 flex flex-col justify-start"
-                      >
-                        <div
-                          class="font-semibold text-[#18181b] flex items-center gap-1.5"
-                        >
-                          <span
-                            class="w-4 h-4 rounded-full bg-[#e4e4e7] text-[#18181b] flex items-center justify-center text-[11px] font-bold shrink-0"
-                            >2</span
-                          >
-                          <span>Xác nhận khởi chạy</span>
-                        </div>
-                        <p
-                          class="text-[#71717a] text-[11px] leading-relaxed pl-5.5 text-pretty"
-                        >
-                          Bấm nút <strong>"Run anyway"</strong> (Vẫn chạy) ở góc
-                          dưới để bắt đầu sử dụng phần mềm.
-                        </p>
-                      </div>
-                    </div>
+                    <InstallGuide os="windows" />
                   </div>
                 </motion.div>
 
@@ -505,10 +467,20 @@
                             macSetupAsset?.browser_download_url ||
                             'https://github.com/d3nhatv0lam/CTU-Scheduler/releases/latest'
                           "
-                          target="_blank"
+                          :target="
+                            macSetupAsset?.browser_download_url
+                              ? undefined
+                              : '_blank'
+                          "
+                          :rel="
+                            macSetupAsset?.browser_download_url
+                              ? undefined
+                              : 'noopener noreferrer'
+                          "
                           :whileHover="{ scale: 1.02 }"
                           :whilePress="{ scale: 0.96 }"
                           class="btn-clickup-primary w-full text-center justify-center !py-2.5 !text-xs whitespace-nowrap"
+                          @click="openDownloadFocus(macSetupAsset, 'macos')"
                         >
                           <i
                             class="fa-brands fa-apple mr-1.5 shrink-0"
@@ -560,10 +532,20 @@
                             macPortableAsset?.browser_download_url ||
                             'https://github.com/d3nhatv0lam/CTU-Scheduler/releases/latest'
                           "
-                          target="_blank"
+                          :target="
+                            macPortableAsset?.browser_download_url
+                              ? undefined
+                              : '_blank'
+                          "
+                          :rel="
+                            macPortableAsset?.browser_download_url
+                              ? undefined
+                              : 'noopener noreferrer'
+                          "
                           :whileHover="{ scale: 1.02 }"
                           :whilePress="{ scale: 0.96 }"
                           class="btn-clickup-ghost w-full text-center justify-center !py-2.5 !text-xs hover:border-[#18181b] hover:text-[#18181b] whitespace-nowrap"
+                          @click="openDownloadFocus(macPortableAsset, 'macos')"
                         >
                           <i
                             class="fa-solid fa-file-zipper mr-1.5 shrink-0"
@@ -577,61 +559,9 @@
 
                   <!-- Zone B: macOS Gatekeeper Guidance (2 Balanced Step Cards) -->
                   <div
-                    class="p-6 sm:p-7 lg:p-8 bg-[#fcfcfd] space-y-3 flex flex-col justify-between"
+                    class="p-6 sm:p-7 lg:p-8 bg-[#fcfcfd] flex flex-col justify-between"
                   >
-                    <div>
-                      <h4 class="text-xs sm:text-sm font-bold text-[#18181b]">
-                        Lưu ý khi mở ứng dụng lần đầu trên macOS
-                      </h4>
-                      <p
-                        class="text-xs text-[#52525b] leading-relaxed text-pretty mt-1"
-                      >
-                        Do phần mềm phi lợi nhuận chưa mua chứng chỉ Apple Developer ($99/năm), macOS có thể hiển thị cảnh báo nhà phát triển chưa xác minh. Bạn mở app rất dễ dàng theo 2 cách:
-                      </p>
-                    </div>
-
-                    <div
-                      class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-1 flex-1 items-stretch"
-                    >
-                      <div
-                        class="p-3.5 rounded-lg bg-white border border-[#e4e4e7] space-y-1 flex-1 flex flex-col justify-start"
-                      >
-                        <div
-                          class="font-semibold text-[#18181b] flex items-center gap-1.5"
-                        >
-                          <span
-                            class="w-4 h-4 rounded-full bg-[#e4e4e7] text-[#18181b] flex items-center justify-center text-[11px] font-bold shrink-0"
-                            >1</span
-                          >
-                          <span>Mở nhanh qua chuột phải</span>
-                        </div>
-                        <p
-                          class="text-[#71717a] text-[11px] leading-relaxed pl-5.5 text-pretty"
-                        >
-                          Giữ phím <strong>Control</strong> &rarr; nhấp chuột vào file ứng dụng &rarr; chọn <strong>Open</strong> &rarr; bấm xác nhận <strong>Open</strong> ở hộp thoại hiện ra.
-                        </p>
-                      </div>
-                      <div
-                        class="p-3.5 rounded-lg bg-white border border-[#e4e4e7] space-y-1 flex-1 flex flex-col justify-start"
-                      >
-                        <div
-                          class="font-semibold text-[#18181b] flex items-center gap-1.5"
-                        >
-                          <span
-                            class="w-4 h-4 rounded-full bg-[#e4e4e7] text-[#18181b] flex items-center justify-center text-[11px] font-bold shrink-0"
-                            >2</span
-                          >
-                          <span>Mở trong Cài đặt</span>
-                        </div>
-                        <p
-                          class="text-[#71717a] text-[11px] leading-relaxed pl-5.5 text-pretty"
-                        >
-                          Vào <strong>System Settings (Cài đặt)</strong> &rarr;
-                          <strong>Privacy &amp; Security (Bảo mật)</strong> &rarr; cuộn xuống bấm
-                          <strong>Open Anyway (Vẫn mở)</strong>.
-                        </p>
-                      </div>
-                    </div>
+                    <InstallGuide os="macos" />
                   </div>
                 </motion.div>
 
@@ -709,10 +639,20 @@
                             linuxAsset?.browser_download_url ||
                             'https://github.com/d3nhatv0lam/CTU-Scheduler/releases/latest'
                           "
-                          target="_blank"
+                          :target="
+                            linuxAsset?.browser_download_url
+                              ? undefined
+                              : '_blank'
+                          "
+                          :rel="
+                            linuxAsset?.browser_download_url
+                              ? undefined
+                              : 'noopener noreferrer'
+                          "
                           :whileHover="{ scale: 1.02 }"
                           :whilePress="{ scale: 0.96 }"
                           class="btn-clickup-primary w-full text-center justify-center !py-2.5 !text-xs whitespace-nowrap"
+                          @click="openDownloadFocus(linuxAsset, 'linux')"
                         >
                           <i
                             class="fa-brands fa-linux mr-1.5 shrink-0"
@@ -770,69 +710,9 @@
 
                   <!-- Zone B: Linux Permission & FUSE Guidance -->
                   <div
-                    class="p-6 sm:p-7 lg:p-8 bg-[#fcfcfd] space-y-3 flex flex-col justify-between"
+                    class="p-6 sm:p-7 lg:p-8 bg-[#fcfcfd] flex flex-col justify-between"
                   >
-                    <div>
-                      <h4 class="text-xs sm:text-sm font-bold text-[#18181b]">
-                        Cấp quyền thực thi &amp; Cài đặt FUSE trên Linux
-                      </h4>
-                      <p
-                        class="text-xs text-[#52525b] leading-relaxed text-pretty mt-1"
-                      >
-                        Linux mặc định không tự cấp quyền chạy cho file tải từ
-                        Internet; Ubuntu 22.04+ cần FUSE 2 để chạy AppImage:
-                      </p>
-                    </div>
-
-                    <div
-                      class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-1 flex-1 items-stretch"
-                    >
-                      <div
-                        class="p-3.5 rounded-lg bg-white border border-[#e4e4e7] space-y-1 flex-1 flex flex-col justify-start"
-                      >
-                        <div
-                          class="font-semibold text-[#18181b] flex items-center gap-1.5"
-                        >
-                          <span
-                            class="w-4 h-4 rounded-full bg-[#e4e4e7] text-[#18181b] flex items-center justify-center text-[11px] font-bold shrink-0"
-                            >1</span
-                          >
-                          <span>Cấp quyền thực thi</span>
-                        </div>
-                        <p
-                          class="text-[#71717a] text-[11px] leading-relaxed pl-5.5 text-pretty"
-                        >
-                          Chuột phải &rarr; Properties &rarr; Permissions &rarr;
-                          Cho phép chạy, hoặc:
-                          <code
-                            class="text-[#18181b] font-mono bg-[#f4f4f5] px-1 py-0.5 rounded text-[11px]"
-                            >chmod +x *.AppImage</code
-                          >.
-                        </p>
-                      </div>
-                      <div
-                        class="p-3.5 rounded-lg bg-white border border-[#e4e4e7] space-y-1 flex-1 flex flex-col justify-start"
-                      >
-                        <div
-                          class="font-semibold text-[#18181b] flex items-center gap-1.5"
-                        >
-                          <span
-                            class="w-4 h-4 rounded-full bg-[#e4e4e7] text-[#18181b] flex items-center justify-center text-[11px] font-bold shrink-0"
-                            >2</span
-                          >
-                          <span>Cài thư viện FUSE</span>
-                        </div>
-                        <p
-                          class="text-[#71717a] text-[11px] leading-relaxed pl-5.5 text-pretty"
-                        >
-                          Nếu nhấp đúp không mở, mở Terminal chạy:
-                          <code
-                            class="text-[#18181b] font-mono bg-[#f4f4f5] px-1 py-0.5 rounded text-[11px]"
-                            >sudo apt install libfuse2</code
-                          >.
-                        </p>
-                      </div>
-                    </div>
+                    <InstallGuide os="linux" />
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -968,8 +848,16 @@
                       </div>
                       <a
                         :href="asset.browser_download_url"
-                        target="_blank"
+                        :target="
+                          asset.browser_download_url ? undefined : '_blank'
+                        "
+                        :rel="
+                          asset.browser_download_url
+                            ? undefined
+                            : 'noopener noreferrer'
+                        "
                         class="text-xs text-[#00529c] hover:underline font-semibold ml-2 shrink-0 flex items-center gap-1"
+                        @click="openDownloadFocus(asset)"
                       >
                         <span>Tải xuống</span>
                         <i
@@ -1032,14 +920,89 @@
         </div>
       </div>
     </div>
+
+    <Teleport to="body">
+      <AnimatePresence>
+        <motion.div
+          v-if="activeFocusGuide"
+          key="download-focus-backdrop"
+          :initial="{ opacity: 0 }"
+          :animate="{ opacity: 1 }"
+          :exit="{ opacity: 0 }"
+          :transition="{ duration: 0.2, ease: [0.33, 1, 0.68, 1] }"
+          class="fixed inset-0 z-[100] bg-[#090c1d]/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+          @click.self="closeDownloadFocus"
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="download-focus-title"
+            :initial="{ opacity: 0, scale: 0.96, y: 10 }"
+            :animate="{ opacity: 1, scale: 1, y: 0 }"
+            :exit="{ opacity: 0, scale: 0.96, y: 8 }"
+            :transition="{ duration: 0.22, ease: [0.33, 1, 0.68, 1] }"
+            class="w-full max-w-xl rounded-2xl bg-white border border-[#e4e4e7] shadow-2xl overflow-hidden"
+          >
+            <div
+              class="px-5 sm:px-6 py-3.5 bg-[#f0f7ff] border-b border-[#bae0fd] flex items-center justify-between gap-3"
+            >
+              <div
+                class="flex items-center gap-2 min-w-0 text-xs font-bold text-[#00529c]"
+              >
+                <span
+                  class="w-2.5 h-2.5 rounded-full bg-[#00c07a] animate-pulse shrink-0"
+                ></span>
+                <span id="download-focus-title" class="truncate">
+                  Đang bắt đầu tải xuống {{ activeFocusGuide.filename }}...
+                </span>
+              </div>
+              <button
+                type="button"
+                class="shrink-0 w-7 h-7 rounded-full text-[#52525b] hover:text-[#18181b] hover:bg-white/80 flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00529c]"
+                aria-label="Đóng lưu ý cài đặt"
+                @click="closeDownloadFocus"
+              >
+                <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="p-5 sm:p-6 bg-white">
+              <InstallGuide :os="activeFocusGuide.os" />
+            </div>
+
+            <div
+              class="px-5 sm:px-6 py-3.5 bg-[#f8f9fa] border-t border-[#e4e4e7] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+            >
+              <span class="text-[11px] text-[#71717a]">
+                Bấm ra vùng tối bên ngoài hoặc nhấn
+                <kbd
+                  class="px-1.5 py-0.5 rounded bg-white border border-[#d4d4d8] font-mono text-[10px] text-[#18181b]"
+                  >Esc</kbd
+                >
+                để đóng
+              </span>
+              <button
+                ref="focusCloseBtnRef"
+                type="button"
+                class="btn-clickup-primary !py-2 !px-5 !text-xs whitespace-nowrap self-end sm:self-auto"
+                @click="closeDownloadFocus"
+              >
+                Đã hiểu, đóng thông báo
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      </AnimatePresence>
+    </Teleport>
   </section>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, nextTick, onMounted, onUnmounted } from "vue";
 import { useMediaQuery } from "@vueuse/core";
 import { motion, AnimatePresence } from "motion-v";
 import { marked } from "marked";
+import InstallGuide from "./InstallGuide.vue";
 import { detectDevice, OS, ARCH } from "../../js/detector.js";
 import {
   ASSET_MATCHERS,
@@ -1047,6 +1010,7 @@ import {
   fetchReleaseData,
   formatBytes,
   formatDate,
+  inferOsFromAsset,
   isIgnoredAsset,
   pickAsset,
 } from "../../js/github-release.js";
@@ -1262,7 +1226,44 @@ async function fetchReleases() {
   }
 }
 
+const activeFocusGuide = ref(null);
+const focusCloseBtnRef = ref(null);
+let previousBodyOverflow = null;
+
+function openDownloadFocus(asset, explicitOs = null) {
+  if (!asset?.browser_download_url) return;
+  const os = explicitOs || inferOsFromAsset(asset.name);
+  if (!os) return;
+  if (previousBodyOverflow === null) {
+    previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+  }
+  activeFocusGuide.value = {
+    os,
+    filename: asset.name || "",
+  };
+  nextTick(() => {
+    focusCloseBtnRef.value?.focus();
+  });
+}
+
+function closeDownloadFocus() {
+  if (!activeFocusGuide.value) return;
+  activeFocusGuide.value = null;
+  if (previousBodyOverflow !== null) {
+    document.body.style.overflow = previousBodyOverflow;
+    previousBodyOverflow = null;
+  }
+}
+
+function onDocumentKeydown(e) {
+  if (e.key === "Escape" && activeFocusGuide.value) {
+    closeDownloadFocus();
+  }
+}
+
 onMounted(async () => {
+  window.addEventListener("keydown", onDocumentKeydown);
   try {
     const device = await detectDevice();
     userDevice.value = device;
@@ -1278,5 +1279,10 @@ onMounted(async () => {
   }
 
   fetchReleases();
+});
+
+onUnmounted(() => {
+  window.removeEventListener("keydown", onDocumentKeydown);
+  closeDownloadFocus();
 });
 </script>
