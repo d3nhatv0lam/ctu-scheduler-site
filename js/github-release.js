@@ -64,6 +64,33 @@ export function isIgnoredAsset(filename) {
   );
 }
 
+const WIN_TOKEN = /(?:^|[-_.])win(?:dows|64)?(?:[-_.]|$)/;
+const MAC_TOKEN = /(?:^|[-_.])(?:osx|macos|mac|darwin)(?:[-_.]|$)/;
+
+/**
+ * Suy luận hệ điều hành desktop từ tên file phát hành (trả về null nếu không khớp hoặc là file nội bộ)
+ */
+export function inferOsFromAsset(filename) {
+  if (!filename || typeof filename !== "string") return null;
+  const trimmed = filename.trim();
+  if (!trimmed || isIgnoredAsset(trimmed)) return null;
+  const n = trimmed.toLowerCase();
+  if (n.endsWith(".exe") || (WIN_TOKEN.test(n) && n.endsWith(".zip"))) {
+    return "windows";
+  }
+  if (
+    n.endsWith(".pkg") ||
+    n.endsWith(".dmg") ||
+    (MAC_TOKEN.test(n) && n.endsWith(".zip"))
+  ) {
+    return "macos";
+  }
+  if (n.endsWith(".appimage") || n.endsWith(".deb")) {
+    return "linux";
+  }
+  return null;
+}
+
 /**
  * Tải dữ liệu phát hành từ GitHub API (Hỗ trợ ETag 304, cache 10 phút và chống trùng request)
  */
